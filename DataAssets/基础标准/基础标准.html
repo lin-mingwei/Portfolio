@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据资产管理平台 - 基础标准</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --platform-blue: #2679ca;
+      --primary: #347cf6;
+      --primary-soft: #edf3ff;
+      --page-bg: #eef0f3;
+      --line: #d8dadd;
+      --soft-line: #eceef1;
+      --text: #xxx;
+      --muted: #666b73;
+      --danger: #e43d2b;
+      --sidebar-w: 249px;
+      --topbar-h: 56px;
+      --utility-h: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-width: 1366px;
+      min-height: 720px;
+      overflow: auto;
+      color: var(--text);
+      background: var(--page-bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a,
+    input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid rgba(52, 124, 246, .35);
+      outline-offset: 1px;
+    }
+
+    svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .app {
+      min-width: 1366px;
+      width: 100vw;
+      height: 100vh;
+      min-height: 720px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--page-bg);
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      flex: 0 0 var(--topbar-h);
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background: var(--platform-blue);
+    }
+
+    .brand {
+      width: 365px;
+      flex: 0 0 365px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-right: 28px;
+      white-space: nowrap;
+    }
+
+    .brand-line {
+      width: 1px;
+      height: 19px;
+      background: rgba(255, 255, 255, .75);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: .2px;
+      line-height: 1;
+    }
+
+    .top-nav {
+      height: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .top-nav a {
+      height: 100%;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .top-nav a.active {
+      height: 32px;
+      margin: 0 5px;
+      padding: 0 14px;
+      color: #367ee9;
+      background: #fff;
+      border-radius: 7px;
+    }
+
+    .top-tools {
+      width: 94px;
+      flex: 0 0 94px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      padding-right: 12px;
+    }
+
+    .top-icon {
+      position: relative;
+      width: 16px;
+      height: 20px;
+      padding: 0;
+      border: 0;
+      color: #fff;
+      background: transparent;
+      display: grid;
+      place-items: center;
+    }
+
+    .top-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .top-icon.notify::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ef5038;
+      border: 1px solid #fff;
+    }
+
+    .avatar {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .9);
+      background: #dcecff center / cover no-repeat url("data:image/png;base64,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");
+    }
+
+    .utilitybar {
+      height: var(--utility-h);
+      flex: 0 0 var(--utility-h);
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-bottom: 1px solid #e6e8ec;
+    }
+
+    .hamburger {
+      width: 273px;
+      height: 100%;
+      flex: 0 0 273px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      color: #2f7df0;
+      background: #fff;
+    }
+
+    .hamburger svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .tabbar {
+      height: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: flex-end;
+      background: #fff;
+    }
+
+    .tab {
+      height: 26px;
+      min-width: 76px;
+      padding: 0 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #8c9096;
+      background: #f6f6f7;
+      border-right: 1px solid #e4e6e9;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      color: #377df2;
+      background: #f4f7ff;
+    }
+
+    .tab-close {
+      color: #a5aab2;
+      font-size: 11px;
+    }
+
+    .notice {
+      height: 100%;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      padding: 0 17px;
+      color: #5e6268;
+      white-space: nowrap;
+      font-size: 11px;
+      background: #fff;
+    }
+
+    .notice svg {
+      width: 14px;
+      height: 14px;
+      color: #2d7df4;
+    }
+
+    .workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      gap: 12px;
+      padding: 12px 12px 4px;
+      background: var(--page-bg);
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex: 0 0 var(--sidebar-w);
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 10px 6px 14px;
+      color: #fff;
+      background: var(--platform-blue);
+      border-radius: 6px;
+      scrollbar-width: none;
+    }
+
+    .sidebar::-webkit-scrollbar { display: none; }
+
+    .side-row {
+      position: relative;
+      width: 100%;
+      height: 44px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .side-row:hover {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .side-row > svg:first-child {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+    }
+
+    .side-row .caret {
+      width: 13px;
+      height: 13px;
+      margin-left: auto;
+      transition: transform .16s ease;
+    }
+
+    .side-row.expanded .caret {
+      transform: rotate(180deg);
+    }
+
+    .side-subnav {
+      display: none;
+      margin: 0 0 2px;
+      padding-left: 0;
+    }
+
+    .side-subnav.open {
+      display: block;
+    }
+
+    .side-subnav a {
+      position: relative;
+      height: 44px;
+      margin: 0;
+      padding: 0 13px 0 35px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .side-subnav a::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: -1px;
+      bottom: -1px;
+      border-left: 1px dotted rgba(255, 255, 255, .65);
+    }
+
+    .side-subnav a::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      width: 12px;
+      border-top: 1px dotted rgba(255, 255, 255, .65);
+    }
+
+    .side-subnav a.active {
+      height: 43px;
+      color: #387cf0;
+      background: #fff;
+    }
+
+    .side-subnav a.active::before,
+    .side-subnav a.active::after {
+      border-color: transparent;
+    }
+
+    .content-card {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      column-gap: 13px;
+      padding: 9px 9px 0;
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .directory-pane {
+      min-height: 0;
+      overflow: hidden;
+      padding-right: 2px;
+      background: #fff;
+    }
+
+    .directory-search {
+      position: relative;
+      height: 28px;
+    }
+
+    .directory-search svg {
+      position: absolute;
+      left: 8px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      color: #b2b6bd;
+      pointer-events: none;
+    }
+
+    .directory-search input {
+      width: 100%;
+      height: 28px;
+      padding: 0 8px 0 26px;
+      color: #333;
+      border: 1px solid #e1e3e7;
+      border-radius: 4px;
+      outline: 0;
+      font-size: 12px;
+      background: #fff;
+    }
+
+    .directory-search input::placeholder { color: #a6a9ae; }
+
+    .directory-tree {
+      height: calc(100% - 35px);
+      margin-top: 7px;
+      overflow: hidden;
+      padding: 0 2px 0 8px;
+    }
+
+    .directory-tree:hover {
+      overflow-y: auto;
+    }
+
+    .directory-tree::-webkit-scrollbar { width: 5px; }
+    .directory-tree::-webkit-scrollbar-thumb { background: #cbd1d8; border-radius: 5px; }
+
+    .dir-row {
+      height: 25px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #555a61;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 11.5px;
+    }
+
+    .dir-row:hover,
+    .dir-row.active {
+      color: #2879e9;
+      background: #f5f8ff;
+    }
+
+    .dir-row .twisty {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      color: #7c828b;
+    }
+
+    .dir-row .doc-icon {
+      width: 11px;
+      height: 11px;
+      flex: 0 0 11px;
+      color: #8c929a;
+    }
+
+    .dir-row .count {
+      margin-left: -4px;
+      color: #xxx;
+    }
+
+    .dir-row.level-2 { padding-left: 3px; }
+
+    .list-panel {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .filterbar {
+      height: 37px;
+      flex: 0 0 37px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid #eef0f3;
+    }
+
+    .filter-field {
+      height: 27px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      color: #4c5056;
+      font-size: 11.5px;
+    }
+
+    .filter-field input {
+      width: 140px;
+      height: 26px;
+      padding: 0 9px;
+      color: #30343a;
+      border: 1px solid #e0e2e6;
+      border-radius: 4px;
+      outline: 0;
+      font-size: 11px;
+    }
+
+    .filter-field input::placeholder { color: #b1b4b9; }
+
+    .filter-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-icon {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      color: #60646a;
+      border: 0;
+      background: transparent;
+    }
+
+    .filter-icon svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .btn {
+      height: 26px;
+      min-width: 62px;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #5d6168;
+      border: 1px solid #dcdfe5;
+      border-radius: 3px;
+      background: #fff;
+      font-size: 11px;
+    }
+
+    .btn.primary {
+      color: #fff;
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .btn svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .search-summary {
+      height: 20px;
+      flex: 0 0 20px;
+      display: flex;
+      align-items: center;
+      color: #686d74;
+      font-size: 11.5px;
+    }
+
+    .toolbar {
+      height: 26px;
+      flex: 0 0 26px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      height: 24px;
+      min-width: 84px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #fff;
+      border: 0;
+      border-radius: 3px;
+      background: var(--primary);
+      font-size: 11px;
+    }
+
+    .tool-btn svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .table-shell {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      border-top: 1px solid #d4d6da;
+      border-left: 1px solid #d4d6da;
+      background: #fff;
+    }
+
+    .standards-table {
+      width: 100%;
+      min-width: 1369px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      color: #0f1114;
+      font-size: 11px;
+    }
+
+    .standards-table th,
+    .standards-table td {
+      height: 36px;
+      padding: 0 8px;
+      overflow: hidden;
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border-right: 1px solid #d6d8dc;
+      border-bottom: 1px solid #d6d8dc;
+      background: #fff;
+    }
+
+    .standards-table th {
+      height: 35px;
+      padding: 0 8px;
+      color: #090b0d;
+      background: #fafafa;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .standards-table th:last-child,
+    .standards-table td:last-child {
+      border-right: 0;
+    }
+
+    .standards-table tbody tr:hover td,
+    .standards-table tbody tr.is-hovered td {
+      background: #f4f4f5;
+    }
+
+    .standards-table .select-cell {
+      padding: 0;
+      text-align: center;
+    }
+
+    input[type="checkbox"] {
+      width: 12px;
+      height: 12px;
+      margin: 0;
+      accent-color: #3f80f7;
+      vertical-align: middle;
+    }
+
+    .table-link {
+      color: #347cf6;
+      text-decoration: none;
+    }
+
+    .operation-cell {
+      padding: 0 7px !important;
+      overflow: visible !important;
+    }
+
+    .operation-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      height: 25px;
+      min-width: 68px;
+      padding: 0 10px;
+      color: #337cf2;
+      border: 1px solid #dce7ff;
+      border-radius: 3px;
+      background: #eef4ff;
+      font-size: 11px;
+    }
+
+    .action-btn.danger {
+      color: #e53d2f;
+      border-color: #f5c4be;
+      background: #fff0ee;
+    }
+
+    .list-footer {
+      height: 48px;
+      flex: 0 0 48px;
+      display: flex;
+      align-items: center;
+      border-top: 1px solid #eef0f2;
+      background: #fff;
+    }
+
+    .pagination {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: #5d6268;
+      font-size: 12px;
+    }
+
+    .page-size {
+      height: 28px;
+      min-width: 82px;
+      padding: 0 9px;
+      color: #60656b;
+      border: 1px solid #dfe2e6;
+      border-radius: 4px;
+      background: #fff;
+      outline: 0;
+      font-size: 11px;
+    }
+
+    .page-arrow,
+    .page-number {
+      width: 25px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: #5f646b;
+      border: 0;
+      border-radius: 3px;
+      background: #f8f8f9;
+      font-size: 12px;
+    }
+
+    .page-arrow {
+      background: transparent;
+    }
+
+    .page-arrow:disabled {
+      color: #c5c9cf;
+      cursor: default;
+    }
+
+    .page-number.active {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .page-jump {
+      width: 42px;
+      height: 28px;
+      padding: 0 7px;
+      text-align: center;
+      color: #555a60;
+      border: 1px solid #dfe2e6;
+      border-radius: 4px;
+      outline: 0;
+      background: #fff;
+    }
+
+    .batch-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      padding-right: 0;
+    }
+
+    .batch-btn {
+      height: 28px;
+      min-width: 91px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #fff;
+      border: 0;
+      border-radius: 3px;
+      background: var(--primary);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .batch-btn.danger {
+      background: var(--danger);
+    }
+
+    .batch-btn svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .floating-setting {
+      position: fixed;
+      right: 0;
+      bottom: 51px;
+      width: 22px;
+      height: 34px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      color: #50545b;
+      border: 1px solid #e2e4e8;
+      border-right: 0;
+      border-radius: 12px 0 0 12px;
+      background: #fff;
+      box-shadow: 0 1px 5px rgba(34, 42, 52, .12);
+      z-index: 15;
+    }
+
+    .floating-setting svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 82px;
+      z-index: 100;
+      max-width: 420px;
+      padding: 9px 16px;
+      color: #fff;
+      background: rgba(24, 31, 43, .9);
+      border-radius: 4px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .16);
+      opacity: 0;
+      transform: translate(-50%, -8px);
+      pointer-events: none;
+      transition: opacity .16s ease, transform .16s ease;
+      font-size: 12px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 38, .32);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 720px;
+      max-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 14px 42px rgba(16, 29, 49, .22);
+    }
+
+    .modal-head {
+      height: 46px;
+      flex: 0 0 46px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #edf0f3;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      color: #8b9098;
+      background: transparent;
+      font-size: 22px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 18px;
+    }
+
+    .detail-item label {
+      display: block;
+      margin-bottom: 6px;
+      color: #636870;
+      font-size: 11px;
+    }
+
+    .detail-item input {
+      width: 100%;
+      height: 31px;
+      padding: 0 10px;
+      color: #30343a;
+      border: 1px solid #dfe2e7;
+      border-radius: 4px;
+      outline: 0;
+      background: #fff;
+    }
+
+    .detail-item input:read-only {
+      color: #555a61;
+      background: #f7f8fa;
+    }
+
+    .modal-foot {
+      height: 52px;
+      flex: 0 0 52px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      border-top: 1px solid #edf0f3;
+    }
+
+    .modal-foot .btn {
+      min-width: 72px;
+      height: 28px;
+    }
+
+    .oa-backdrop {
+      position: absolute;
+      inset: 0;
+      grid-template-columns: 190px minmax(0, 1fr);
+      column-gap: 13px;
+      align-items: center;
+      padding: 9px 9px 0;
+      background: rgba(0, 0, 0, .47);
+      z-index: 95;
+    }
+
+    .oa-backdrop.open {
+      display: grid;
+    }
+
+    .oa-modal {
+      grid-column: 2;
+      justify-self: center;
+      width: 90%;
+      min-width: 0;
+      max-width: none;
+      height: 90%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #30343a;
+      background: #fff;
+      border-radius: 3px 3px 0 0;
+      box-shadow: 0 12px 34px rgba(12, 24, 42, .26);
+    }
+
+    .oa-modal-head {
+      height: 44px;
+      flex: 0 0 44px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eef0f3;
+      background: #fff;
+    }
+
+    .oa-modal-title {
+      color: #30343a;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .oa-close {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      color: #80858c;
+      background: transparent;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .oa-modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .oa-form {
+      flex: 0 0 auto;
+      padding: 12px 34px 5px;
+      background: #fff;
+    }
+
+    .oa-two-column-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 54px;
+      row-gap: 8px;
+    }
+
+    .oa-form-row,
+    .oa-person-row,
+    .oa-reason-row,
+    .oa-upload-row {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .oa-form-row label,
+    .oa-person-row > label,
+    .oa-reason-row > label,
+    .oa-upload-row > label {
+      padding-right: 16px;
+      color: #3d4147;
+      text-align: right;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .required-mark {
+      margin-right: 5px;
+      color: #ef4638;
+    }
+
+    .oa-input {
+      width: 100%;
+      height: 28px;
+      padding: 0 12px;
+      color: #4d5259;
+      border: 1px solid #d8dbe0;
+      border-radius: 4px;
+      outline: 0;
+      background: #fff;
+      font-size: 11.5px;
+    }
+
+    .oa-input::placeholder {
+      color: #a5a9af;
+    }
+
+    .oa-input:read-only {
+      color: #555a61;
+      background: #f5f6f7;
+    }
+
+    .oa-people-group {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .oa-person-row {
+      align-items: flex-start;
+    }
+
+    .oa-person-row > label {
+      padding-top: 7px;
+      padding-right: 24px;
+    }
+
+    .people-select {
+      position: relative;
+      min-width: 0;
+    }
+
+    .people-control {
+      min-height: 30px;
+      padding: 3px 7px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      border: 1px solid #d8dbe0;
+      border-radius: 4px;
+      background: #fff;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .people-select.focused .people-control {
+      border-color: #5d92f7;
+      box-shadow: 0 0 0 2px rgba(52, 124, 246, .1);
+    }
+
+    .people-tags {
+      display: contents;
+    }
+
+    .people-chip {
+      max-width: 240px;
+      height: 22px;
+      padding: 0 5px 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #4d5259;
+      border-radius: 3px;
+      background: #f1f3f5;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .people-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .people-chip button {
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      color: #a1a5ab;
+      border: 0;
+      background: transparent;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .people-search {
+      min-width: 170px;
+      height: 22px;
+      flex: 1 1 180px;
+      padding: 0 3px;
+      color: #30343a;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 11.5px;
+    }
+
+    .people-search::placeholder {
+      color: #a8acb2;
+    }
+
+    .people-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 120;
+      display: none;
+      max-height: 154px;
+      overflow-y: auto;
+      padding: 4px 0;
+      border: 1px solid #dfe2e7;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(27, 41, 65, .16);
+    }
+
+    .people-dropdown.open {
+      display: block;
+    }
+
+    .people-option {
+      width: 100%;
+      height: 31px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      color: #40454c;
+      border: 0;
+      background: #fff;
+      text-align: left;
+      font-size: 11.5px;
+    }
+
+    .people-option:hover,
+    .people-option.active {
+      color: #2f79ee;
+      background: #f3f7ff;
+    }
+
+    .people-empty {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9da2a9;
+      font-size: 11px;
+    }
+
+    .oa-reason-row {
+      margin-top: 6px;
+      align-items: flex-start;
+    }
+
+    .oa-reason-row > label {
+      padding-top: 8px;
+    }
+
+    .oa-reason-wrap {
+      min-width: 0;
+    }
+
+    .oa-reason {
+      width: 100%;
+      height: 52px;
+      padding: 8px 12px;
+      resize: none;
+      color: #40454c;
+      border: 1px solid #d8dbe0;
+      border-radius: 4px;
+      outline: 0;
+      background: #fff;
+      line-height: 1.5;
+      font-size: 11.5px;
+    }
+
+    .oa-reason::placeholder {
+      color: #999ea5;
+    }
+
+    .oa-error {
+      min-height: 12px;
+      padding-top: 3px;
+      color: #ef4638;
+      font-size: 10.5px;
+    }
+
+    .oa-upload-row {
+      margin-top: 1px;
+      align-items: flex-start;
+    }
+
+    .oa-upload-row > label {
+      padding-top: 6px;
+    }
+
+    .oa-upload-content {
+      min-width: 0;
+    }
+
+    .oa-upload-button {
+      height: 27px;
+      min-width: 76px;
+      padding: 0 13px;
+      color: #fff;
+      border: 0;
+      border-radius: 3px;
+      background: var(--primary);
+      font-size: 11px;
+    }
+
+    .oa-file-name {
+      display: inline-block;
+      max-width: 360px;
+      margin-left: 9px;
+      overflow: hidden;
+      color: #5d6269;
+      text-overflow: ellipsis;
+      vertical-align: middle;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .oa-upload-hint {
+      margin-top: 6px;
+      color: #b6bac0;
+      font-size: 10.5px;
+    }
+
+    .oa-standard-section {
+      flex: 1 1 auto;
+      min-height: 137px;
+      padding: 0 20px 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .oa-section-title {
+      height: 32px;
+      flex: 0 0 32px;
+      padding: 0 9px;
+      display: flex;
+      align-items: center;
+      color: #347cf6;
+      border-left: 3px solid #347cf6;
+      background: #f4f6f9;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .oa-table-shell {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin-top: 14px;
+      overflow: auto;
+      border: 1px solid #d5d8dd;
+      background: #fff;
+    }
+
+    .oa-table-shell::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .oa-table-shell::-webkit-scrollbar-thumb {
+      border: 2px solid #fff;
+      border-radius: 8px;
+      background: #c8ced7;
+    }
+
+    .oa-standard-table {
+      width: 1540px;
+      min-width: 1540px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      color: #111;
+      font-size: 10.5px;
+    }
+
+    .oa-standard-table th,
+    .oa-standard-table td {
+      height: 39px;
+      padding: 0 9px;
+      overflow: hidden;
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border-right: 1px solid #d6d9dd;
+      border-bottom: 1px solid #d6d9dd;
+      background: #fff;
+    }
+
+    .oa-standard-table th {
+      height: 35px;
+      background: #fbfbfc;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .oa-standard-table th:last-child,
+    .oa-standard-table td:last-child {
+      border-right: 0;
+    }
+
+    .oa-empty-row td {
+      height: 88px;
+      color: #92979e;
+      text-align: center;
+    }
+
+    .oa-modal-foot {
+      height: 59px;
+      flex: 0 0 59px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      border-top: 1px solid #eceef1;
+      background: #fff;
+      box-shadow: 0 -2px 8px rgba(28, 40, 58, .05);
+    }
+
+    .oa-next-button {
+      height: 34px;
+      min-width: 72px;
+      padding: 0 17px;
+      color: #fff;
+      border: 0;
+      border-radius: 3px;
+      background: var(--primary);
+      font-size: 12px;
+    }
+
+    .hidden-file { display: none; }
+
+    @media (max-width: 1510px) {
+      .brand { width: 316px; flex-basis: 316px; padding-right: 22px; }
+      .top-nav a { padding: 0 8px; font-size: 12px; }
+      .top-tools { width: 84px; flex-basis: 84px; }
+      .filter-field input { width: 116px; }
+      .oa-form { padding-left: 24px; padding-right: 24px; }
+      .oa-two-column-grid { column-gap: 22px; }
+      .oa-form-row,
+      .oa-person-row,
+      .oa-reason-row,
+      .oa-upload-row { grid-template-columns: 168px minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3"></circle><path d="m15.2 15.2 4.3 4.3"></path></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0v4l2 3H5l2-3v-4"></path><path d="M10 19a2.2 2.2 0 0 0 4 0"></path></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h11M15 7l5 5-5 5"></path></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4H4Z" fill="currentColor" stroke="none"></path><path d="M15 9c.8.8 1.2 1.8 1.2 3s-.4 2.2-1.2 3M17.5 6.8c1.4 1.4 2.1 3.1 2.1 5.2s-.7 3.8-2.1 5.2"></path></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="1.5"></rect><path d="M9 9h6M9 13h6M9 17h4"></path></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5h6l2-2h9v13h-17z"></path></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="m19 13.5 1.5 1-2 3.5-1.8-.7a7 7 0 0 1-2.2 1.3L14.2 21h-4.4l-.3-2.4a7 7 0 0 1-2.2-1.3l-1.8.7-2-3.5 1.5-1a7 7 0 0 1 0-3l-1.5-1 2-3.5 1.8.7a7 7 0 0 1 2.2-1.3L9.8 3h4.4l.3 2.4a7 7 0 0 1 2.2 1.3l1.8-.7 2 3.5-1.5 1a7 7 0 0 1 0 3Z"></path></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19h16M6 17V9m6 8V5m6 12v-6"></path></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4Z"></path><path d="m13.5 6.5 4 4"></path></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 8h5a3 3 0 0 1 3 3v2a3 3 0 0 0 3 3h1"></path><circle cx="6" cy="4" r="1.5" fill="currentColor"></circle><circle cx="18" cy="20" r="1.5" fill="currentColor"></circle></symbol>
+    <symbol id="i-audit" viewBox="0 0 24 24"><path d="M3 18h18M5 16V8l5 4 4-7 5 4v7"></path></symbol>
+    <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 5 5 5M11 8l5 5M4 20l8-8M6 18l-2 2"></path><rect x="11" y="4" width="4" height="10" rx="1" transform="rotate(-45 13 9)"></rect></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"></path></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 8 4 4-4 4"></path></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M5 5h14l-5.5 7v5.5l-3 1.5V12L5 5Z"></path></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.5 5.8M4 12A8 8 0 0 1 17.5 6.2M17 3v4h-4"></path></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"></path></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M8 13l4-4 4 4M5 4h14"></path></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M8 12h8"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 10v7M14 10v7"></path></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-line"></span>
+        <span class="brand-title">数据资产管理平台</span>
+      </div>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a href="javascript:void(0)">XXX</a>
+        <a class="active" href="javascript:void(0)">治理管理</a>
+      </nav>
+      <div class="top-tools" aria-label="顶部工具">
+        <button class="top-icon" type="button" aria-label="搜索"><svg><use href="#i-search"></use></svg></button>
+        <button class="top-icon notify" type="button" aria-label="通知"><svg><use href="#i-bell"></use></svg></button>
+        <span class="avatar" aria-label="用户头像"></span>
+      </div>
+    </header>
+
+    <div class="utilitybar">
+      <button class="hamburger" id="hamburger" type="button" aria-label="折叠菜单"><svg><use href="#i-menu"></use></svg></button>
+      <div class="tabbar">
+        <div class="tab">XXX</div>
+        <div class="tab">XXX</div>
+        <div class="tab active">基础标准 <span class="tab-close">×</span></div>
+      </div>
+      <div class="notice"><svg><use href="#i-volume"></use></svg><span>XXX</span><span>XXX</span></div>
+    </div>
+
+    <main class="workspace">
+      <aside class="sidebar" id="sidebar" aria-label="左侧导航">
+        <a class="side-row" href="javascript:void(0)"><svg><use href="#i-doc"></use></svg><span>XXX</span></a>
+        <a class="side-row" href="javascript:void(0)"><svg><use href="#i-doc"></use></svg><span>XXX</span></a>
+        <a class="side-row" href="javascript:void(0)"><svg><use href="#i-doc"></use></svg><span>XXX</span></a>
+        <a class="side-row has-children" href="javascript:void(0)"><svg><use href="#i-gear"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children expanded" href="javascript:void(0)"><svg><use href="#i-gear"></use></svg><span>数据标准管理</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children expanded" href="javascript:void(0)"><svg><use href="#i-search"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children expanded" id="standardDevelopMenu" href="javascript:void(0)"><svg><use href="#i-edit"></use></svg><span>标准制定</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <div class="side-subnav open" id="standardDevelopSubnav">
+          <a class="active" href="javascript:void(0)">基础标准</a>
+          <a href="javascript:void(0)">XXX</a>
+          <a href="javascript:void(0)">XXX</a>
+          <a href="javascript:void(0)">XXX</a>
+          <a href="javascript:void(0)">XXX</a>
+        </div>
+        <a class="side-row has-children" href="javascript:void(0)"><svg><use href="#i-map"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children" href="javascript:void(0)"><svg><use href="#i-audit"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children" href="javascript:void(0)"><svg><use href="#i-gavel"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children" href="javascript:void(0)"><svg><use href="#i-doc"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children" href="javascript:void(0)"><svg><use href="#i-db"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children" href="javascript:void(0)"><svg><use href="#i-chart"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+        <a class="side-row has-children" href="javascript:void(0)"><svg><use href="#i-gear"></use></svg><span>XXX</span><svg class="caret"><use href="#i-caret"></use></svg></a>
+      </aside>
+
+      <section class="content-card">
+        <aside class="directory-pane" aria-label="标准分类目录">
+          <div class="directory-search">
+            <svg><use href="#i-search"></use></svg>
+            <input id="directorySearch" type="text" placeholder="请输入目录关键字查询" />
+          </div>
+          <nav class="directory-tree" id="directoryTree">
+            <a class="dir-row active" data-category="全部" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>全部</span><span class="count">[92]</span></a>
+            <a class="dir-row level-2" data-category="管理战略" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理战略</span><span class="count">[9]</span></a>
+            <a class="dir-row level-2" data-category="管理产品" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>管理产品</span><span class="count">[6]</span></a>
+            <a class="dir-row level-2" data-category="管理营销" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>管理营销</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理交付" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理交付</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理供应链" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理供应链</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理客户问题和满意度" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理客户问题和满意度</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理航空器维护" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理航空器维护</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理安全" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理安全</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理资产" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理资产</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理采购" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理采购</span><span class="count">[1]</span></a>
+            <a class="dir-row level-2" data-category="管理人力资源" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理人力资源</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理财务" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理财务</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理科创与数字化" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理科创与数字化</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理党群" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理党群</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理合规与风险" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理合规与风险</span><span class="count">[49]</span></a>
+            <a class="dir-row level-2" data-category="管理综合支撑" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理综合支撑</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="管理公司治理与市值" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>管理公司治理与市值</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="客户管理域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>客户管理域</span><span class="count">[10]</span></a>
+            <a class="dir-row level-2" data-category="飞机管理域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>飞机管理域</span><span class="count">[4]</span></a>
+            <a class="dir-row level-2" data-category="航网计划域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>航网计划域</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="交易管理域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>交易管理域</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="客户服务域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>客户服务域</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="产品管理域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>产品管理域</span><span class="count">[1]</span></a>
+            <a class="dir-row level-2" data-category="人力资源域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>人力资源域</span><span class="count">[1]</span></a>
+            <a class="dir-row level-2" data-category="市场营销域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>市场营销域</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="物流管理域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>物流管理域</span><span class="count">[9]</span></a>
+            <a class="dir-row level-2" data-category="资产管理域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>资产管理域</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="合规管理域" href="javascript:void(0)"><svg class="twisty"><use href="#i-right"></use></svg><svg class="doc-icon"><use href="#i-folder"></use></svg><span>合规管理域</span><span class="count">[1]</span></a>
+            <a class="dir-row level-2" data-category="安全管理域" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>安全管理域</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="财务管理域" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>财务管理域</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="采购管理域" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>采购管理域</span><span class="count">[0]</span></a>
+            <a class="dir-row level-2" data-category="公共管理域" href="javascript:void(0)"><span class="twisty"></span><svg class="doc-icon"><use href="#i-doc"></use></svg><span>公共管理域</span><span class="count">[1]</span></a>
+          </nav>
+        </aside>
+
+        <section class="list-panel">
+          <div class="filterbar">
+            <label class="filter-field"><span>基础标准编号</span><input id="filterCode" type="text" placeholder="基础标准编号" /></label>
+            <label class="filter-field"><span>基础标准中文名称</span><input id="filterCn" type="text" placeholder="基础标准中文名称" /></label>
+            <label class="filter-field"><span>基础标准英文名称</span><input id="filterEn" type="text" placeholder="基础标准英文名称" /></label>
+            <div class="filter-actions">
+              <button class="filter-icon" type="button" aria-label="更多筛选"><svg><use href="#i-filter"></use></svg></button>
+              <button class="btn primary" id="queryButton" type="button"><svg><use href="#i-search"></use></svg>查询</button>
+              <button class="btn" id="resetButton" type="button"><svg><use href="#i-refresh"></use></svg>重置</button>
+            </div>
+          </div>
+
+          <div class="search-summary">搜索：<span id="searchSummary">全部</span></div>
+
+          <div class="toolbar">
+            <button class="tool-btn" id="importButton" type="button"><svg><use href="#i-download"></use></svg>标准导入</button>
+            <button class="tool-btn" id="exportButton" type="button"><svg><use href="#i-upload"></use></svg>导出</button>
+            <button class="tool-btn" id="addButton" type="button"><svg><use href="#i-plus"></use></svg>新增</button>
+            <button class="tool-btn" id="attributeButton" type="button">属性注销</button>
+            <input class="hidden-file" id="importFile" type="file" accept=".xlsx,.xls,.csv" />
+          </div>
+
+          <div class="table-shell">
+            <table class="standards-table" aria-label="基础标准列表">
+              <colgroup>
+                <col style="width:39px" />
+                <col style="width:98px" />
+                <col style="width:114px" />
+                <col style="width:114px" />
+                <col style="width:65px" />
+                <col style="width:71px" />
+                <col style="width:65px" />
+                <col style="width:114px" />
+                <col style="width:114px" />
+                <col style="width:114px" />
+                <col style="width:114px" />
+                <col style="width:65px" />
+                <col style="width:282px" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="select-cell"><input id="selectAll" type="checkbox" aria-label="全选" /></th>
+                  <th>基础标准编号</th>
+                  <th>基础标准中文名称</th>
+                  <th>基础标准英文名称</th>
+                  <th>标准分类</th>
+                  <th>业务含义</th>
+                  <th>数据类型</th>
+                  <th>业务能力责任单位</th>
+                  <th>业务能力责任人</th>
+                  <th>数据管理专员</th>
+                  <th>设计责任人</th>
+                  <th>创建人</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="standardsBody"></tbody>
+            </table>
+          </div>
+
+          <footer class="list-footer">
+            <div class="pagination">
+              <span>共 <span id="totalCount">92</span> 条</span>
+              <select class="page-size" id="pageSize" aria-label="每页条数">
+                <option value="20">20条/页</option>
+                <option value="50">50条/页</option>
+                <option value="100">100条/页</option>
+              </select>
+              <button class="page-arrow" type="button" disabled aria-label="上一页">‹</button>
+              <button class="page-number active" type="button">1</button>
+              <button class="page-number" type="button">2</button>
+              <button class="page-number" type="button">3</button>
+              <button class="page-number" type="button">4</button>
+              <button class="page-number" type="button">5</button>
+              <button class="page-arrow" type="button" aria-label="下一页">›</button>
+              <span>前往</span>
+              <input class="page-jump" id="pageJump" type="text" value="1" aria-label="跳转页码" />
+              <span>页</span>
+            </div>
+            <div class="batch-actions">
+              <button class="batch-btn" data-batch="合并提交OA" type="button"><svg><use href="#i-upload"></use></svg>合并提交OA</button>
+              <button class="batch-btn" data-batch="批量提交" type="button"><svg><use href="#i-upload"></use></svg>批量提交</button>
+              <button class="batch-btn danger" data-batch="批量废止" type="button"><svg><use href="#i-minus"></use></svg>批量废止</button>
+              <button class="batch-btn danger" data-batch="批量删除" type="button"><svg><use href="#i-trash"></use></svg>批量删除</button>
+            </div>
+          </footer>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <button class="floating-setting" type="button" aria-label="页面设置"><svg><use href="#i-gear"></use></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-head">
+        <span class="modal-title" id="modalTitle">标准详情</span>
+        <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+      </header>
+      <div class="modal-body">
+        <div class="detail-grid" id="detailGrid"></div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn" id="modalCancel" type="button">取消</button>
+        <button class="btn primary" id="modalSave" type="button">保存</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop oa-backdrop" id="oaModal" aria-hidden="true">
+    <section class="oa-modal" role="dialog" aria-modal="true" aria-labelledby="oaModalTitle">
+      <header class="oa-modal-head">
+        <span class="oa-modal-title" id="oaModalTitle">标准新增审核</span>
+        <button class="oa-close" id="oaClose" type="button" aria-label="关闭标准新增审核">×</button>
+      </header>
+
+      <div class="oa-modal-body">
+        <section class="oa-form" aria-label="标准新增申请信息">
+          <div class="oa-two-column-grid">
+            <div class="oa-form-row">
+              <label for="oaTitle"><span class="required-mark">*</span>申请标题：</label>
+              <input class="oa-input" id="oaTitle" type="text" />
+            </div>
+            <div class="oa-form-row">
+              <label for="oaApplicant">申请人：</label>
+              <input class="oa-input" id="oaApplicant" type="text" value="xxx" readonly />
+            </div>
+            <div class="oa-form-row">
+              <label for="oaDepartment">单位和部门：</label>
+              <input class="oa-input" id="oaDepartment" type="text" value="xxx" readonly />
+            </div>
+            <div class="oa-form-row">
+              <label for="oaPhone">联系电话：</label>
+              <input class="oa-input" id="oaPhone" type="text" placeholder="请输入" />
+            </div>
+            <div class="oa-form-row">
+              <label for="oaDate">申请时间：</label>
+              <input class="oa-input" id="oaDate" type="date" />
+            </div>
+            <div class="oa-form-row">
+              <label for="oaType">申请类型：</label>
+              <input class="oa-input" id="oaType" type="text" value="新建合并" readonly />
+            </div>
+          </div>
+
+          <div class="oa-people-group">
+            <div class="oa-person-row">
+              <label><span class="required-mark">*</span>评审专家（业务侧）复核：</label>
+              <div class="people-select" data-person-type="business">
+                <div class="people-control">
+                  <div class="people-tags"></div>
+                  <input class="people-search" type="text" placeholder="请输入人员姓名搜索，可多选" aria-label="搜索评审专家（业务侧）复核" autocomplete="off" />
+                </div>
+                <div class="people-dropdown" role="listbox" aria-label="评审专家（业务侧）复核候选项"></div>
+              </div>
+            </div>
+            <div class="oa-person-row">
+              <label><span class="required-mark">*</span>评审专家（技术侧）复核：</label>
+              <div class="people-select" data-person-type="technical">
+                <div class="people-control">
+                  <div class="people-tags"></div>
+                  <input class="people-search" type="text" placeholder="请输入人员姓名搜索，可多选" aria-label="搜索评审专家（技术侧）复核" autocomplete="off" />
+                </div>
+                <div class="people-dropdown" role="listbox" aria-label="评审专家（技术侧）复核候选项"></div>
+              </div>
+            </div>
+            <div class="oa-person-row">
+              <label><span class="required-mark">*</span>数据管家确认人员选择：</label>
+              <div class="people-select" data-person-type="dataSteward">
+                <div class="people-control">
+                  <div class="people-tags"></div>
+                  <input class="people-search" type="text" placeholder="请输入人员姓名搜索，可多选" aria-label="搜索数据管家确认人员" autocomplete="off" />
+                </div>
+                <div class="people-dropdown" role="listbox" aria-label="数据管家确认人员候选项"></div>
+              </div>
+            </div>
+            <div class="oa-person-row">
+              <label><span class="required-mark">*</span>公司架构师审核：</label>
+              <div class="people-select" data-person-type="review">
+                <div class="people-control">
+                  <div class="people-tags"></div>
+                  <input class="people-search" type="text" placeholder="请输入人员姓名搜索，可多选" aria-label="搜索公司架构师审核" autocomplete="off" />
+                </div>
+                <div class="people-dropdown" role="listbox" aria-label="公司架构师审核候选项"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oa-reason-row">
+            <label for="oaReason"><span class="required-mark">*</span>申请原因：</label>
+            <div class="oa-reason-wrap">
+              <textarea class="oa-reason" id="oaReason" placeholder="请填写申请原因，如提交变更，请填写变更申请原因；如提交废止，请填写废止申请原因"></textarea>
+              <div class="oa-error" id="oaReasonError">请输入申请原因</div>
+            </div>
+          </div>
+
+          <div class="oa-upload-row">
+            <label>上传附件：</label>
+            <div class="oa-upload-content">
+              <button class="oa-upload-button" id="oaUploadButton" type="button">点击上传</button>
+              <span class="oa-file-name" id="oaFileName"></span>
+              <input class="hidden-file" id="oaAttachment" type="file" accept=".xlsx,.xls,.doc,.docx,.pdf" />
+              <div class="oa-upload-hint">请上传文件，只能上传一个文件，允许上传的文件类型包括xlsx、xls、doc、docx、pdf，上传文件大小不能超过10MB</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="oa-standard-section" aria-labelledby="oaStandardTitle">
+          <div class="oa-section-title" id="oaStandardTitle">标准信息</div>
+          <div class="oa-table-shell">
+            <table class="oa-standard-table" aria-label="本次申请选中的标准信息">
+              <colgroup>
+                <col style="width:54px" />
+                <col style="width:118px" />
+                <col style="width:136px" />
+                <col style="width:136px" />
+                <col style="width:92px" />
+                <col style="width:132px" />
+                <col style="width:78px" />
+                <col style="width:148px" />
+                <col style="width:148px" />
+                <col style="width:148px" />
+                <col style="width:148px" />
+                <col style="width:102px" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>序号</th>
+                  <th>基础标准编号</th>
+                  <th>基础标准中文名称</th>
+                  <th>基础标准英文名称</th>
+                  <th>标准分类</th>
+                  <th>业务含义</th>
+                  <th>数据类型</th>
+                  <th>业务能力责任单位</th>
+                  <th>业务能力责任人</th>
+                  <th>数据管理专员</th>
+                  <th>设计责任人</th>
+                  <th>创建人</th>
+                </tr>
+              </thead>
+              <tbody id="oaStandardBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <footer class="oa-modal-foot">
+        <button class="oa-next-button" id="oaNextButton" type="button">下一步</button>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var standards = [
+        { id: "xxx", cn: "MSN号", en: "xxx", category: "管理产品", meaning: "制造商序列号", type: "文本", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-08-10" },
+        { id: "xxx", cn: "xxx航班号", en: "FLIGHT_NUMBER", category: "管理产品", meaning: "按一定规则定义的航班编号", type: "文本", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "数据域责审", created: "2026-08-03", detailOnly: true },
+        { id: "testxxx", cn: "xxx", en: "testxxx", category: "合规管理域", meaning: "xxx业务含义", type: "文本", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-24" },
+        { id: "xxx", cn: "测试-代码标准9", en: "sdahoidalq", category: "管理战略", meaning: "测试-代码标准", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23" },
+        { id: "xxx", cn: "测试-代码标准8", en: "fejdojq", category: "管理战略", meaning: "测试-代码标准", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23", selected: true },
+        { id: "xxx", cn: "测试-代码标准7", en: "vnldjald", category: "管理战略", meaning: "测试-代码标准", type: "数值", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23", selected: true },
+        { id: "xxx", cn: "测试-代码标准6", en: "asdqdsdqweq", category: "管理战略", meaning: "测试-代码标准", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23" },
+        { id: "xxx", cn: "测试-代码标准5", en: "dasdqefqwfrq", category: "管理战略", meaning: "测试-代码标准", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23" },
+        { id: "xxx", cn: "测试-代码标准4", en: "xxx", category: "管理产品", meaning: "测试-代码标准", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23" },
+        { id: "xxx", cn: "测试-代码标准3", en: "ddqwweqe", category: "管理产品", meaning: "测试-代码标准", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23" },
+        { id: "xxx", cn: "测试-代码标准2", en: "asdfawdqweq", category: "管理产品", meaning: "测试-代码标准", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23" },
+        { id: "xxx", cn: "测试-代码标准", en: "dasfsafqqewq", category: "管理产品", meaning: "测试-代码标准", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-23" },
+        { id: "xxx", cn: "子账号银行", en: "BANK_CODE", category: "管理战略", meaning: "子账号开户银行代码", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-22" },
+        { id: "xxx", cn: "测试0722", en: "xxx", category: "管理采购", meaning: "xxx业务含义", type: "文本", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-22" },
+        { id: "xxx", cn: "航空器适航性", en: "AIR_CON_HANG", category: "管理战略", meaning: "xxx", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-21" },
+        { id: "xxx", cn: "属性编码", en: "asdasffgjjhgoa", category: "管理战略", meaning: "属性编码", type: "代码", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-21" },
+        { id: "xxx", cn: "但估计极乐空间", en: "xxx", category: "管理战略", meaning: "1", type: "编号", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-20" },
+        { id: "xxx", cn: "审批事项名称", en: "APPROVAL_ITEM_NAME", category: "管理合规", meaning: "定义表单审批事项名称", type: "文本", unit: "xxx", owner: "xxx", steward: "xxx", designer: "xxx", creator: "xxx", status: "新建", created: "2026-07-18" }
+      ];
+
+      var tbody = document.getElementById("standardsBody");
+      var selectAll = document.getElementById("selectAll");
+      var activeCategory = "全部";
+      var currentRows = standards.slice();
+      var modalMode = "detail";
+      var modalRow = null;
+      var toastTimer = null;
+
+      var fields = [
+        ["id", "基础标准编号"],
+        ["cn", "基础标准中文名称"],
+        ["en", "基础标准英文名称"],
+        ["category", "标准分类"],
+        ["meaning", "业务含义"],
+        ["type", "数据类型"],
+        ["unit", "业务能力责任单位"],
+        ["owner", "业务能力责任人"],
+        ["steward", "数据管理专员"],
+        ["designer", "设计责任人"],
+        ["creator", "创建人"],
+        ["status", "状态"],
+        ["created", "创建日期"]
+      ];
+
+      var peopleCandidates = [
+        "xxx",
+        "xxx",
+        "xxx",
+        "xxx",
+        "xxx",
+        "xxx",
+        "xxx",
+        "xxx",
+        "xxx",
+        "xxx"
+      ];
+
+      var peopleSelections = {
+        business: ["xxx", "xxx"],
+        technical: ["xxx"],
+        dataSteward: [],
+        review: ["xxx"]
+      };
+
+      var oaSelectedStandards = [];
+      var oaModal = document.getElementById("oaModal");
+      document.querySelector(".content-card").appendChild(oaModal);
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buttonHtml(row) {
+        if (row.detailOnly) {
+          return '<button class="action-btn" data-action="detail" type="button">标准详情</button>';
+        }
+        return '<button class="action-btn" data-action="edit" type="button">标准编辑</button>' +
+          '<button class="action-btn" data-action="detail" type="button">标准详情</button>' +
+          '<button class="action-btn danger" data-action="delete" type="button">标准删除</button>';
+      }
+
+      function renderRows(rows) {
+        currentRows = rows.slice();
+        tbody.innerHTML = rows.map(function (row, index) {
+          var checked = row.selected ? " checked" : "";
+          var hoverClass = index === 8 ? ' class="is-hovered"' : "";
+          return "<tr" + hoverClass + ' data-id="' + escapeHtml(row.id) + '">' +
+            '<td class="select-cell"><input class="row-check" type="checkbox" aria-label="选择' + escapeHtml(row.cn) + '"' + checked + " /></td>" +
+            '<td title="' + escapeHtml(row.id) + '">' + escapeHtml(row.id) + "</td>" +
+            '<td title="' + escapeHtml(row.cn) + '"><a class="table-link" data-action="detail" href="javascript:void(0)">' + escapeHtml(row.cn) + "</a></td>" +
+            '<td title="' + escapeHtml(row.en) + '">' + escapeHtml(row.en) + "</td>" +
+            '<td title="' + escapeHtml(row.category) + '">' + escapeHtml(row.category) + "</td>" +
+            '<td title="' + escapeHtml(row.meaning) + '">' + escapeHtml(row.meaning) + "</td>" +
+            '<td title="' + escapeHtml(row.type) + '">' + escapeHtml(row.type) + "</td>" +
+            '<td title="' + escapeHtml(row.unit) + '">' + escapeHtml(row.unit) + "</td>" +
+            '<td title="' + escapeHtml(row.owner) + '">' + escapeHtml(row.owner) + "</td>" +
+            '<td title="' + escapeHtml(row.steward) + '">' + escapeHtml(row.steward) + "</td>" +
+            '<td title="' + escapeHtml(row.designer) + '">' + escapeHtml(row.designer) + "</td>" +
+            '<td title="' + escapeHtml(row.creator) + '">' + escapeHtml(row.creator) + "</td>" +
+            '<td class="operation-cell"><div class="operation-wrap">' + buttonHtml(row) + "</div></td>" +
+          "</tr>";
+        }).join("");
+        updateSelectAll();
+      }
+
+      function updateSelectAll() {
+        var visible = currentRows.length;
+        var selected = currentRows.filter(function (row) { return row.selected; }).length;
+        selectAll.checked = visible > 0 && selected === visible;
+        selectAll.indeterminate = selected > 0 && selected < visible;
+      }
+
+      function showToast(message) {
+        var toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("show");
+        }, 1800);
+      }
+
+      function filterRows() {
+        var code = document.getElementById("filterCode").value.trim().toLowerCase();
+        var cn = document.getElementById("filterCn").value.trim().toLowerCase();
+        var en = document.getElementById("filterEn").value.trim().toLowerCase();
+        var rows = standards.filter(function (row) {
+          var categoryMatch = activeCategory === "全部" || row.category.indexOf(activeCategory) !== -1;
+          return categoryMatch &&
+            row.id.toLowerCase().indexOf(code) !== -1 &&
+            row.cn.toLowerCase().indexOf(cn) !== -1 &&
+            row.en.toLowerCase().indexOf(en) !== -1;
+        });
+        renderRows(rows);
+        document.getElementById("totalCount").textContent = code || cn || en || activeCategory !== "全部" ? rows.length : "92";
+        var summaryParts = [];
+        if (activeCategory !== "全部") summaryParts.push(activeCategory);
+        if (code) summaryParts.push("编号：" + code);
+        if (cn) summaryParts.push("中文名称：" + cn);
+        if (en) summaryParts.push("英文名称：" + en);
+        document.getElementById("searchSummary").textContent = summaryParts.length ? summaryParts.join("；") : "全部";
+      }
+
+      function selectedRows() {
+        return standards.filter(function (row) { return row.selected; });
+      }
+
+      function renderOaStandards(rows) {
+        var body = document.getElementById("oaStandardBody");
+        if (!rows.length) {
+          body.innerHTML = '<tr class="oa-empty-row"><td colspan="12">请先在标准列表中选择需要合并提交的标准</td></tr>';
+          return;
+        }
+        body.innerHTML = rows.map(function (row, index) {
+          return "<tr>" +
+            '<td>' + (index + 1) + "</td>" +
+            '<td title="' + escapeHtml(row.id) + '">' + escapeHtml(row.id) + "</td>" +
+            '<td title="' + escapeHtml(row.cn) + '">' + escapeHtml(row.cn) + "</td>" +
+            '<td title="' + escapeHtml(row.en) + '">' + escapeHtml(row.en) + "</td>" +
+            '<td title="' + escapeHtml(row.category) + '">' + escapeHtml(row.category) + "</td>" +
+            '<td title="' + escapeHtml(row.meaning) + '">' + escapeHtml(row.meaning) + "</td>" +
+            '<td title="' + escapeHtml(row.type) + '">' + escapeHtml(row.type) + "</td>" +
+            '<td title="' + escapeHtml(row.unit) + '">' + escapeHtml(row.unit) + "</td>" +
+            '<td title="' + escapeHtml(row.owner) + '">' + escapeHtml(row.owner) + "</td>" +
+            '<td title="' + escapeHtml(row.steward) + '">' + escapeHtml(row.steward) + "</td>" +
+            '<td title="' + escapeHtml(row.designer) + '">' + escapeHtml(row.designer) + "</td>" +
+            '<td title="' + escapeHtml(row.creator) + '">' + escapeHtml(row.creator) + "</td>" +
+          "</tr>";
+        }).join("");
+      }
+
+      function personSelectElement(type) {
+        return document.querySelector('.people-select[data-person-type="' + type + '"]');
+      }
+
+      function renderPeopleTags(type) {
+        var select = personSelectElement(type);
+        if (!select) return;
+        select.querySelector(".people-tags").innerHTML = peopleSelections[type].map(function (name) {
+          return '<span class="people-chip"><span title="' + escapeHtml(name) + '">' + escapeHtml(name) + '</span><button type="button" data-remove-person="' + escapeHtml(name) + '" aria-label="移除' + escapeHtml(name) + '">×</button></span>';
+        }).join("");
+      }
+
+      function renderPeopleDropdown(type, keyword) {
+        var select = personSelectElement(type);
+        if (!select) return;
+        var query = String(keyword || "").trim().toLowerCase();
+        var options = peopleCandidates.filter(function (name) {
+          return peopleSelections[type].indexOf(name) === -1 && (!query || name.toLowerCase().indexOf(query) !== -1);
+        });
+        var dropdown = select.querySelector(".people-dropdown");
+        dropdown.innerHTML = options.length ? options.map(function (name, index) {
+          return '<button class="people-option' + (index === 0 ? " active" : "") + '" type="button" role="option" data-person-option="' + escapeHtml(name) + '">' + escapeHtml(name) + "</button>";
+        }).join("") : '<div class="people-empty">暂无匹配人员</div>';
+        dropdown.classList.add("open");
+        select.classList.add("focused");
+      }
+
+      function closePeopleDropdowns(except) {
+        document.querySelectorAll(".people-select").forEach(function (select) {
+          if (select !== except) {
+            select.classList.remove("focused");
+            select.querySelector(".people-dropdown").classList.remove("open");
+          }
+        });
+      }
+
+      function openOaModal() {
+        var selected = selectedRows();
+        if (!selected.length) {
+          showToast("请先选择需要合并提交OA的标准");
+          return;
+        }
+        oaSelectedStandards = selected.slice();
+        document.getElementById("oaTitle").value = selected.map(function (row) { return row.cn; }).join("、");
+        document.getElementById("oaPhone").value = "";
+        document.getElementById("oaDate").value = "";
+        document.getElementById("oaReason").value = "";
+        document.getElementById("oaReasonError").style.visibility = "visible";
+        document.getElementById("oaFileName").textContent = "";
+        document.getElementById("oaAttachment").value = "";
+        Object.keys(peopleSelections).forEach(function (type) {
+          renderPeopleTags(type);
+          var select = personSelectElement(type);
+          select.querySelector(".people-search").value = "";
+          select.querySelector(".people-dropdown").classList.remove("open");
+          select.classList.remove("focused");
+        });
+        renderOaStandards(selected);
+        var modal = document.getElementById("oaModal");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeOaModal() {
+        var modal = document.getElementById("oaModal");
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        closePeopleDropdowns();
+      }
+
+      function validateOaForm() {
+        var title = document.getElementById("oaTitle").value.trim();
+        var reason = document.getElementById("oaReason").value.trim();
+        if (!title) {
+          showToast("请输入申请标题");
+          document.getElementById("oaTitle").focus();
+          return false;
+        }
+        if (!peopleSelections.business.length) {
+          showToast("请选择评审专家（业务侧）复核");
+          personSelectElement("business").querySelector(".people-search").focus();
+          return false;
+        }
+        if (!peopleSelections.technical.length) {
+          showToast("请选择评审专家（技术侧）复核");
+          personSelectElement("technical").querySelector(".people-search").focus();
+          return false;
+        }
+        if (!peopleSelections.dataSteward.length) {
+          showToast("请选择数据管家确认人员");
+          personSelectElement("dataSteward").querySelector(".people-search").focus();
+          return false;
+        }
+        if (!peopleSelections.review.length) {
+          showToast("请选择公司架构师审核");
+          personSelectElement("review").querySelector(".people-search").focus();
+          return false;
+        }
+        if (!reason) {
+          document.getElementById("oaReasonError").style.visibility = "visible";
+          showToast("请输入申请原因");
+          document.getElementById("oaReason").focus();
+          return false;
+        }
+        return true;
+      }
+
+      function openModal(row, mode) {
+        modalMode = mode;
+        modalRow = row;
+        var isDetail = mode === "detail";
+        var isAdd = mode === "add";
+        document.getElementById("modalTitle").textContent = isDetail ? "标准详情" : (isAdd ? "新增基础标准" : "标准编辑");
+        document.getElementById("modalSave").style.display = isDetail ? "none" : "inline-flex";
+        document.getElementById("modalCancel").textContent = isDetail ? "关闭" : "取消";
+        document.getElementById("detailGrid").innerHTML = fields.map(function (pair) {
+          var key = pair[0];
+          var label = pair[1];
+          var value = isAdd ? (key === "creator" ? "xxx" : key === "status" ? "新建" : key === "created" ? "2026-08-25" : "") : row[key];
+          var readonly = isDetail || key === "creator" || key === "status" || key === "created";
+          return '<div class="detail-item"><label for="modal-' + key + '">' + label + '</label><input id="modal-' + key + '" data-field="' + key + '" value="' + escapeHtml(value) + '"' + (readonly ? " readonly" : "") + " /></div>";
+        }).join("");
+        var modal = document.getElementById("detailModal");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeModal() {
+        var modal = document.getElementById("detailModal");
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      function saveModal() {
+        var values = {};
+        document.querySelectorAll("#detailGrid [data-field]").forEach(function (input) {
+          values[input.getAttribute("data-field")] = input.value.trim();
+        });
+        if (!values.id || !values.cn || !values.en) {
+          showToast("请填写基础标准编号、中文名称和英文名称");
+          return;
+        }
+        if (modalMode === "add") {
+          standards.unshift(values);
+          showToast("基础标准新增成功");
+        } else if (modalMode === "edit" && modalRow) {
+          Object.keys(values).forEach(function (key) { modalRow[key] = values[key]; });
+          showToast("基础标准保存成功");
+        }
+        closeModal();
+        filterRows();
+      }
+
+      renderRows(standards);
+
+      selectAll.addEventListener("change", function () {
+        currentRows.forEach(function (row) { row.selected = selectAll.checked; });
+        renderRows(currentRows);
+      });
+
+      tbody.addEventListener("change", function (event) {
+        if (!event.target.classList.contains("row-check")) return;
+        var tr = event.target.closest("tr");
+        var row = standards.find(function (item) { return item.id === tr.getAttribute("data-id"); });
+        if (row) row.selected = event.target.checked;
+        updateSelectAll();
+      });
+
+      tbody.addEventListener("click", function (event) {
+        var actionTarget = event.target.closest("[data-action]");
+        if (!actionTarget) return;
+        var tr = actionTarget.closest("tr");
+        var row = standards.find(function (item) { return item.id === tr.getAttribute("data-id"); });
+        if (!row) return;
+        var action = actionTarget.getAttribute("data-action");
+        if (action === "detail") openModal(row, "detail");
+        if (action === "edit") openModal(row, "edit");
+        if (action === "delete") {
+          var rowIndex = standards.indexOf(row);
+          if (rowIndex >= 0) standards.splice(rowIndex, 1);
+          showToast("已删除标准：" + row.cn);
+          filterRows();
+        }
+      });
+
+      document.getElementById("queryButton").addEventListener("click", filterRows);
+      document.getElementById("resetButton").addEventListener("click", function () {
+        document.getElementById("filterCode").value = "";
+        document.getElementById("filterCn").value = "";
+        document.getElementById("filterEn").value = "";
+        activeCategory = "全部";
+        document.querySelectorAll(".dir-row").forEach(function (row) { row.classList.toggle("active", row.getAttribute("data-category") === "全部"); });
+        filterRows();
+      });
+
+      ["filterCode", "filterCn", "filterEn"].forEach(function (id) {
+        document.getElementById(id).addEventListener("keydown", function (event) {
+          if (event.key === "Enter") filterRows();
+        });
+      });
+
+      document.getElementById("directoryTree").addEventListener("click", function (event) {
+        var row = event.target.closest(".dir-row");
+        if (!row) return;
+        activeCategory = row.getAttribute("data-category") || "全部";
+        document.querySelectorAll(".dir-row").forEach(function (item) { item.classList.toggle("active", item === row); });
+        filterRows();
+      });
+
+      document.getElementById("directorySearch").addEventListener("input", function (event) {
+        var keyword = event.target.value.trim().toLowerCase();
+        document.querySelectorAll(".dir-row").forEach(function (row) {
+          row.style.display = !keyword || row.textContent.toLowerCase().indexOf(keyword) !== -1 ? "flex" : "none";
+        });
+      });
+
+      document.getElementById("importButton").addEventListener("click", function () {
+        document.getElementById("importFile").click();
+      });
+
+      document.getElementById("importFile").addEventListener("change", function (event) {
+        if (event.target.files.length) showToast("已选择导入文件：" + event.target.files[0].name);
+      });
+
+      document.getElementById("exportButton").addEventListener("click", function () {
+        var headers = fields.map(function (item) { return item[1]; });
+        var csvRows = [headers].concat(currentRows.map(function (row) {
+          return fields.map(function (item) { return row[item[0]] || ""; });
+        }));
+        var csv = csvRows.map(function (row) {
+          return row.map(function (cell) { return '"' + String(cell).replace(/"/g, '""') + '"'; }).join(",");
+        }).join("\n");
+        var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "基础标准列表.csv";
+        link.click();
+        URL.revokeObjectURL(url);
+        showToast("基础标准列表已导出");
+      });
+
+      document.getElementById("addButton").addEventListener("click", function () {
+        openModal({}, "add");
+      });
+
+      document.getElementById("attributeButton").addEventListener("click", function () {
+        var selected = selectedRows();
+        showToast(selected.length ? "已提交 " + selected.length + " 条属性注销申请" : "请先选择需要注销的标准");
+      });
+
+      document.querySelectorAll("[data-batch]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var selected = selectedRows();
+          if (button.getAttribute("data-batch") === "合并提交OA") {
+            openOaModal();
+            return;
+          }
+          showToast(selected.length ? button.getAttribute("data-batch") + "：" + selected.length + " 条标准" : "请先选择标准");
+        });
+      });
+
+      document.querySelectorAll(".page-number").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.querySelectorAll(".page-number").forEach(function (item) { item.classList.remove("active"); });
+          button.classList.add("active");
+          document.getElementById("pageJump").value = button.textContent;
+          showToast("已切换至第 " + button.textContent + " 页");
+        });
+      });
+
+      document.getElementById("pageSize").addEventListener("change", function (event) {
+        showToast("每页显示 " + event.target.value + " 条");
+      });
+
+      document.querySelectorAll(".side-row.has-children").forEach(function (row) {
+        row.addEventListener("click", function () {
+          row.classList.toggle("expanded");
+          if (row.id === "standardDevelopMenu") {
+            document.getElementById("standardDevelopSubnav").classList.toggle("open", row.classList.contains("expanded"));
+          }
+        });
+      });
+
+      document.getElementById("hamburger").addEventListener("click", function () {
+        document.getElementById("sidebar").scrollTo({ top: 0, behavior: "smooth" });
+        showToast("左侧导航已定位到顶部");
+      });
+
+      document.getElementById("oaClose").addEventListener("click", closeOaModal);
+      document.getElementById("oaModal").addEventListener("click", function (event) {
+        if (event.target === event.currentTarget) {
+          closeOaModal();
+          return;
+        }
+
+        var option = event.target.closest("[data-person-option]");
+        if (option) {
+          var optionSelect = option.closest(".people-select");
+          var optionType = optionSelect.getAttribute("data-person-type");
+          var optionName = option.getAttribute("data-person-option");
+          if (peopleSelections[optionType].indexOf(optionName) === -1) {
+            peopleSelections[optionType].push(optionName);
+          }
+          renderPeopleTags(optionType);
+          var optionInput = optionSelect.querySelector(".people-search");
+          optionInput.value = "";
+          renderPeopleDropdown(optionType, "");
+          optionInput.focus();
+          return;
+        }
+
+        var remove = event.target.closest("[data-remove-person]");
+        if (remove) {
+          var removeSelect = remove.closest(".people-select");
+          var removeType = removeSelect.getAttribute("data-person-type");
+          var removeName = remove.getAttribute("data-remove-person");
+          peopleSelections[removeType] = peopleSelections[removeType].filter(function (name) { return name !== removeName; });
+          renderPeopleTags(removeType);
+          removeSelect.querySelector(".people-search").focus();
+          return;
+        }
+
+        var control = event.target.closest(".people-control");
+        if (control && !event.target.closest("button")) {
+          var controlSelect = control.closest(".people-select");
+          controlSelect.querySelector(".people-search").focus();
+        }
+      });
+
+      document.querySelectorAll(".people-search").forEach(function (input) {
+        input.addEventListener("focus", function () {
+          var select = input.closest(".people-select");
+          closePeopleDropdowns(select);
+          renderPeopleDropdown(select.getAttribute("data-person-type"), input.value);
+        });
+
+        input.addEventListener("input", function () {
+          var select = input.closest(".people-select");
+          renderPeopleDropdown(select.getAttribute("data-person-type"), input.value);
+        });
+
+        input.addEventListener("keydown", function (event) {
+          var select = input.closest(".people-select");
+          var type = select.getAttribute("data-person-type");
+          if (event.key === "Enter") {
+            var firstOption = select.querySelector("[data-person-option]");
+            if (firstOption) {
+              event.preventDefault();
+              firstOption.click();
+            }
+          } else if (event.key === "Backspace" && !input.value && peopleSelections[type].length) {
+            peopleSelections[type].pop();
+            renderPeopleTags(type);
+          } else if (event.key === "Escape") {
+            select.classList.remove("focused");
+            select.querySelector(".people-dropdown").classList.remove("open");
+          }
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest(".people-select")) closePeopleDropdowns();
+      });
+
+      document.getElementById("oaReason").addEventListener("input", function (event) {
+        document.getElementById("oaReasonError").style.visibility = event.target.value.trim() ? "hidden" : "visible";
+      });
+
+      document.getElementById("oaUploadButton").addEventListener("click", function () {
+        document.getElementById("oaAttachment").click();
+      });
+
+      document.getElementById("oaAttachment").addEventListener("change", function (event) {
+        var file = event.target.files[0];
+        if (!file) return;
+        if (file.size > 10 * 1024 * 1024) {
+          event.target.value = "";
+          document.getElementById("oaFileName").textContent = "";
+          showToast("上传文件不能超过10MB");
+          return;
+        }
+        document.getElementById("oaFileName").textContent = file.name;
+      });
+
+      document.getElementById("oaNextButton").addEventListener("click", function () {
+        if (!validateOaForm()) return;
+        showToast("标准新增审核已进入下一步，共 " + oaSelectedStandards.length + " 条标准");
+        closeOaModal();
+      });
+
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("modalCancel").addEventListener("click", closeModal);
+      document.getElementById("modalSave").addEventListener("click", saveModal);
+      document.getElementById("detailModal").addEventListener("click", function (event) {
+        if (event.target === event.currentTarget) closeModal();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal();
+          closeOaModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
